@@ -17,25 +17,25 @@ graph TD
     end
 
     subgraph "Core Logic (rag_system)"
-        B -- "Routes to -->" C["Agent<br><b>rag_system/agent/loop.py</b>"]
-        C -- "Uses -->" D["Retrieval Pipeline<br><b>rag_system/pipelines/retrieval_pipeline.py</b>"]
-        C -- "Uses -->" E["Query Decomposer<br><b>rag_system/retrieval/query_transformer.py</b>"]
-        C -- "Uses -->" F["Verifier<br><b>rag_system/agent/verifier.py</b>"]
+        B -- "Routes to" --> C[Agent<br><b>rag_system/agent/loop.py</b>]
+        C -- "Uses" --> D[Retrieval Pipeline<br><b>rag_system/pipelines/retrieval_pipeline.py</b>]
+        C -- "Uses" --> E[Query Decomposer<br><b>rag_system/retrieval/query_transformer.py</b>]
+        C -- "Uses" --> F[Verifier<br><b>rag_system/agent/verifier.py</b>]
 
-        B -- "Triggers Indexing -->" G["Indexing Pipeline<br><b>rag_system/pipelines/indexing_pipeline.py</b>"]
+        B -- "Triggers Indexing" --> G[Indexing Pipeline<br><b>rag_system/pipelines/indexing_pipeline.py</b>]
 
-        D -- "Uses -->" H["Retrievers<br><b>rag_system/retrieval/retrievers.py</b>"]
-        D -- "Uses -->" I["Rerankers<br><b>rag_system/rerankers/reranker.py</b>"]
+        D -- "Uses" --> H[Retrievers<br><b>rag_system/retrieval/retrievers.py</b>]
+        D -- "Uses" --> I[Rerankers<br><b>rag_system/rerankers/reranker.py</b>]
     end
 
     subgraph "AI Models Layer"
         J[Ollama Server<br>LLM Inference]
         K[HuggingFace Models<br>Embeddings/Reranking]
-        C -- "Calls for Triage/Generation -->" J
-        D -- "Calls for Synthesis -->" J
-        G -- "Calls for Embeddings -->" K
-        H -- "Calls for Embeddings -->" K
-        I -- "Calls for Reranking -->" K
+        C -- "Calls for Triage/Generation" --> J
+        D -- "Calls for Synthesis" --> J
+        G -- "Calls for Embeddings" --> K
+        H -- "Calls for Embeddings" --> K
+        I -- "Calls for Reranking" --> K
     end
 
     subgraph "Data Storage Layer"
@@ -43,11 +43,11 @@ graph TD
         M[LanceDB<br><b>./lancedb</b>]
         N[File System<br><b>./index_store</b>]
 
-        B -- "Manages Sessions/Metadata -->" L
-        G -- "Writes Embeddings -->" M
-        H -- "Reads Embeddings -->" M
-        G -- "Writes BM25/Overviews -->" N
-        H -- "Reads BM25 Index -->" N
+        B -- "Manages Sessions/Metadata" --> L
+        G -- "Writes Embeddings" --> M
+        H -- "Reads Embeddings" --> M
+        G -- "Writes BM25/Overviews" --> N
+        H -- "Reads BM25 Index" --> N
     end
 ```
 

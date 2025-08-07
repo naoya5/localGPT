@@ -52,10 +52,10 @@ erDiagram
         TEXT index_id FK
     }
 
-    sessions ||--o{ messages : "has"
-    sessions ||--|{ session_indexes : "is linked to"
-    indexes ||--|{ session_indexes : "is linked by"
-    indexes ||--o{ index_documents : "contains"
+    sessions ||--o{ messages "has"
+    sessions ||--|{ session_indexes "is linked to"
+    indexes ||--|{ session_indexes "is linked by"
+    indexes ||--o{ index_documents "contains"
 ```
 
 ### 1.2 テーブル詳細
